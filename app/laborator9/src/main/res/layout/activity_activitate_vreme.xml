@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ActivitateVreme"
+    android:orientation="vertical">
+
+    <EditText
+        android:id="@+id/et_completeazaOras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"/>
+
+    <Button
+        android:id="@+id/bttn_iaCheieOras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ia_cheiea_orasului"/>
+
+    <TextView
+        android:id="@+id/tv_codOras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <Button
+        android:id="@+id/bttn_1DayVreme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/afiseaza_vremea_pentru_o_zi"/>
+    <TextView
+        android:id="@+id/tv_1DayVreme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>

@@ -1,5 +1,11 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
+}
+
+val localProps = Properties().apply{
+    rootProject.file("local.properties").inputStream().use{load(it)}
 }
 
 android {
@@ -16,6 +22,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "ACCUWEATHER_KEY", "\"${localProps.getProperty("ACCUWEATHER_KEY")}\"")
     }
 
     buildTypes {
@@ -28,6 +36,9 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures{
+        buildConfig = true
     }
 }
 
