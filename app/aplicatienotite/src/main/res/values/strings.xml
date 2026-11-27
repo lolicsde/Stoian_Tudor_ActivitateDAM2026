@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">AplicatieNotite</string>
+    <string name="add_note">Add note</string>
+    <string name="notes">Notes</string>
+    <string name="add_title">Add title</string>
+    <string name="add_content">Add content</string>
+    <string name="finish">Finish</string>
+</resources>
