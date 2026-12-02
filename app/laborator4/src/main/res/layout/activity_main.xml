@@ -63,5 +63,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/catre_imagini_tastaturi"/>
+    <Button
+        android:id="@+id/bttn_afiseazaDupaMecanicaTrue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/afiseaza_dupa_mecanica_true"/>
+
+    <TextView
+        android:id="@+id/tv_afiseazaDatabase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
 </LinearLayout>

@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,9 @@ public class MainActivity extends AppCompatActivity {
     private ActivityResultLauncher<Intent> lansareAdaugareTastatura;
     private TextView tv_afisareInformatii;
     private Button bttn_deschideImaginiTastaturi;
+    private static StoianTudorDatabase database;
+    private TextView tv_afiseazaDatabase;
+    private Button bttn_afiseazaDupaMecanicaTrue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +42,14 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        tv_afiseazaDatabase = findViewById(R.id.tv_afiseazaDatabase);
+        bttn_afiseazaDupaMecanicaTrue = findViewById(R.id.bttn_afiseazaDupaMecanicaTrue);
+
+        database = Room.databaseBuilder(this, StoianTudorDatabase.class, "StoianTudorDatabase")
+                .allowMainThreadQueries().build();
+
+        selectMethod();
 
         tv_afisareInformatii = findViewById(R.id.afisareInformatii_TV);
 
@@ -56,6 +68,7 @@ public class MainActivity extends AppCompatActivity {
 
                         StoianTudor tastatura = new StoianTudor(brand, nume, TK, mecanica, culoare_led, culoare_switch);
                         listaTastaturi.add(tastatura);
+                        insertMethod(tastatura);
                         tv_afisareInformatii.setText(tastatura.toString());
                     }
                 });
@@ -83,8 +96,15 @@ public class MainActivity extends AppCompatActivity {
         bttn_deschideImaginiTastaturi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent it = new Intent(getApplicationContext(), ImaginiTastaturi.class);
-                startActivity(it);
+//                Intent it = new Intent(getApplicationContext(), ImaginiTastaturi.class);
+//                startActivity(it);
+            }
+        });
+
+        bttn_afiseazaDupaMecanicaTrue.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                selectByMecanica();
             }
         });
     }
@@ -95,5 +115,33 @@ public class MainActivity extends AppCompatActivity {
 
         String nume = et.getText().toString();
         Boolean eStudent = cb.isChecked();
+    }
+
+    public void selectMethod(){
+        listaTastaturi = database.stoianTudorDAO().getAllStoianTudor();
+        StringBuilder sb = new StringBuilder();
+        for(StoianTudor tastatura : listaTastaturi){
+            sb.append(tastatura.toString());
+            sb.append("\n");
+        }
+        tv_afiseazaDatabase.setText(sb);
+    }
+
+    public void insertMethod(StoianTudor tastatura){
+        database.stoianTudorDAO().insertTastatura(tastatura);
+    }
+
+    public void selectByMecanica(){
+        List<StoianTudor> listaSelectie = database.stoianTudorDAO().getStoianTudorByMecanica();
+        StringBuilder sb = new StringBuilder();
+        for(StoianTudor tastatura : listaSelectie){
+            sb.append(tastatura.toString());
+            sb.append("\n");
+        }
+        tv_afiseazaDatabase.setText(sb);
+    }
+
+    public void deleteAll(){
+
     }
 }
